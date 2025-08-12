@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Food Rescue Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .dashboard-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .dashboard-container h2 {
+            margin-bottom: 20px;
+        }
+        .donation-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .donation-form input, .donation-form select, .donation-form textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .donation-form button {
+            width: 50%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .donation-form button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, Donor!</h2>
+        <p>Thank you for contributing to food rescue efforts. Please enter the details of your food donation.</p>
+        <form class="donation-form" action="submit_donation.php" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="location" placeholder="Pickup Location" required>
+            <select name="food_type" required>
+                <option value="">Select Food Type</option>
+                <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                <option value="Packed Meals">Packed Meals</option>
+                <option value="Bakery Items">Bakery Items</option>
+                <option value="Dairy Products">Dairy Products</option>
+                <option value="Others">Others</option>
+            </select>
+            <input type="number" name="quantity" placeholder="Quantity (in kg or units)" required>
+            <textarea name="additional_info" placeholder="Additional Information" rows="4"></textarea>
+            <button type="submit">Submit Donation</button>
+            <button onclick="location.href='INDEX.html'" >Back to Home</button>
+        </form>
+    </div>
+</body>
+</html>

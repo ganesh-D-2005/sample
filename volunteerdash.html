@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - Food Rescue Network</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .dashboard-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .dashboard-container h2 {
+            margin-bottom: 20px;
+        }
+        .pickup-list {
+            list-style: none;
+            padding: 0;
+        }
+        .pickup-item {
+            background: #e9ecef;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .accept-button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .accept-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, Volunteer!</h2>
+        <p>Select a pickup location to collect and deliver food.</p>
+        
+        <div id="donor-data">
+            <!-- Donor details will be displayed here dynamically -->
+        </div>
+
+        <button onclick="location.href='volunteerlogin.html'">Logout</button>
+        <button onclick="location.href='INDEX.html'" >Back to Home</button>
+    </div>
+
+
+    <script>
+        // Load donor details dynamically
+        fetch("volunteerdash.php")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("donor-data").innerHTML = data;
+            })
+            .catch(error => console.error("Error fetching donor details:", error));
+    </script>
+    <script>
+    function acceptPickup(donationId) {
+        fetch("accept_pickup.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "donation_id=" + donationId
+        })
+        .then(response => response.text())
+        .then(data => {
+            alert(data); // Show response message
+            location.reload(); // Refresh to update the list
+        })
+        .catch(error => console.error("Error accepting pickup:", error));
+    }
+</script>
+
+</body>
+</html>

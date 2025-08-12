@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Rescue Recipient Request Form</title>
+    <script src="C:\Users\vyshu\OneDrive\Desktop\RTRP\lctn.js" async defer></script>
+    
+    <style>
+        #map {
+            height: 300px;
+            width: 100%;
+        }
+        form {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+         button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: blue;
+            color: aliceblue;}
+    </style>
+</head>
+<body>
+    <script>
+    let map;
+let marker;
+let geocoder;
+
+function initMap() {
+    map = new google.maps.Map(document.getElementById('map'), {
+        center: { lat: -34.397, lng: 150.644 },
+        zoom: 8
+    });
+
+    geocoder = new google.maps.Geocoder();
+    marker = new google.maps.Marker({
+        map: map,
+        draggable: true
+    });
+
+    marker.addListener('dragend', function () {
+        geocoder.geocode({ 'location': marker.getPosition() }, function (results, status) {
+            if (status === 'OK' && results[0]) {
+                document.getElementById('location').value = results[0].formatted_address;
+            }
+        });
+    });
+
+    document.getElementById('location').addEventListener('blur', function () {
+        geocodeAddress();
+    });
+}
+
+function geocodeAddress() {
+    let address = document.getElementById('location').value;
+    geocoder.geocode({ 'address': address }, function (results, status) {
+        if (status === 'OK') {
+            map.setCenter(results[0].geometry.location);
+            marker.setPosition(results[0].geometry.location);
+        } else {
+            alert('Geocode was not successful: ' + status);
+        }
+    });
+}
+</script>
+
+    <form>
+        <h2>Food Rescue Recipient Request</h2>
+        <label for="name">Name/Organization Name:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" name="mobile" required>
+        
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" placeholder="Enter address" required>
+        <div id="map"></div>
+        
+        <label for="quantity">Quantity of Food Needed:</label>
+        <input type="number" id="quantity" name="quantity" min="1" required>
+        
+        <button type="submit">Submit Request</button>
+    </form>
+</body>
+</html>
